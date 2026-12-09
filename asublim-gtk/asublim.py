@@ -78,7 +78,6 @@ def WordGenerator(path):
 	    for word in line.split():
 		    yield word
 	
-
 def usleep(ms):
 	time.sleep(ms*0.0001)
 

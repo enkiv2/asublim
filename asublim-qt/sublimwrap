@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# sublimwrap txt_folder file_copies
+# ./sublimwrap ~/sublim-data 2
+
+dir=${1:-$HOME/sublim-data}
+copies=${2:-2}
+sublim=$(dirname "$(readlink -f "$0")")/driver.py
+colors=(lawngreen cyan magenta yellow white orange red deepskyblue)
+
+shopt -s nullglob
+files=("$dir"/*.txt)
+(( ${#files[@]} )) || { echo "no .txt in $dir" >&2; exit 1; }
+[[ -f $sublim ]] || { echo "not found $sublim" >&2; exit 1; }
+
+trap 'trap - INT TERM EXIT; kill 0' INT TERM EXIT
+
+stream() {
+  while true; do
+    sleep $((RANDOM % 7))          
+    nice -n 19 python3 "$sublim" -F "$1" \
+      -c "${colors[RANDOM % ${#colors[@]}]}" \
+      -f "Monospace $((RANDOM % 49 + 24))" \
+      -s 6000 -S 17000 -d 1000 -D 3000 \
+      -m $((RANDOM % 4)) -M $((RANDOM % 7 + 4)) || break
+  done
+}
+
+for f in "${files[@]}"; do
+  for ((i = 0; i < copies; i++)); do
+    stream "$f" &
+  done
+done
+wait
