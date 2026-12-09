@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # 
-# Qt port that works on Wayland via XWayland (tested on Fedora + GNOME) without using libxosd
+# Qt port that works on Wayland via XWayland (tested on Fedora + GNOME) without using libxosd etc.
 # Should work on XServer aswell
 #
 import argparse
